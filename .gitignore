@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+.env.vercel
+.vercel
+embed-urls.generated.txt
+.DS_Store

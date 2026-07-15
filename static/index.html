@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaigns | LocalX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="LocalX">
+        <div class="sidebar-brand">
+          <div class="brand-mark">Local<span>x</span></div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="home">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 01-2 2h-4v-7H9v7H5a2 2 0 01-2-2v-9z"/></svg
+            ></span>
+            Home
+          </button>
+          <button type="button" class="nav-item active" data-nav="campaigns" data-view="campaigns">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 17V9m4 8V7m4 10v-5"/></svg
+            ></span>
+            Campaigns
+          </button>
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="service-requests">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h6"/></svg
+            ></span>
+            Service Requests
+          </button>
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="accounts">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg
+            ></span>
+            Accounts
+          </button>
+          <button type="button" class="nav-item" data-nav="analytics" data-view="reports">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg
+            ></span>
+            Reports
+          </button>
+          <button type="button" class="nav-item" data-nav="analytics" data-view="channel">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83"/><path d="M4 12a8 8 0 0114.9-4"/></svg
+            ></span>
+            Sales Hub
+          </button>
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="training">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg
+            ></span>
+            Training HQ
+          </button>
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="help">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg
+            ></span>
+            Help &amp; Support
+          </button>
+          <button type="button" class="nav-item" data-nav="settings" data-view="settings">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 01-.33 1.82 1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg
+            ></span>
+            Configuration
+          </button>
+          <button type="button" class="nav-item" data-nav="placeholder" data-view="admin">
+            <span class="nav-ico" aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg
+            ></span>
+            Admin Console
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button type="button" class="collapse-btn" aria-label="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            Collapse
+          </button>
+          <p class="sidebar-copy">
+            Copyright © 2025 LocalX<br />
+            <a href="#">Terms &amp; Conditions</a>
+            <br /><br />
+            Demo portal · Omni embed preview
+          </p>
+        </div>
+      </aside>
+
+      <div class="portal-main">
+        <header class="topbar">
+          <div class="topbar-date" id="topbar-date">Thursday, July 9, 2026</div>
+          <button type="button" class="user-chip" id="user-chip" title="Switch instance">
+            <span class="user-avatar" id="user-avatar">HS</span>
+            <span class="user-name" id="user-name">Holly Schomann</span>
+          </button>
+        </header>
+
+        <main class="portal-content">
+          <!-- Campaigns chrome (matches LocalX screenshot) -->
+          <div id="view-campaigns">
+            <header class="page-header">
+              <div>
+                <h1 class="page-title">Campaigns</h1>
+                <p class="page-subtitle">
+                  LocalX campaign workspace chrome. Open <strong>Reports</strong> to load a live Omni dashboard via a freshly signed embed URL.
+                </p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Export
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-goto-reports">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  View Omni Reports
+                </button>
+              </div>
+            </header>
+
+            <div class="status-pills" aria-label="Campaign statuses">
+              <span class="pill pill-draft">Draft <span class="count">(262)</span></span>
+              <span class="pill pill-forecast">Forecasting <span class="count">(347)</span></span>
+              <span class="pill pill-planned">Planned <span class="count">(73)</span></span>
+              <span class="pill pill-planned">Planned Instance Review <span class="count">(0)</span></span>
+              <span class="pill pill-purple">Forecasted <span class="count">(1,256)</span></span>
+              <span class="pill pill-green">Accepted Awaiting Creative <span class="count">(37)</span></span>
+              <span class="pill pill-green">Accepted <span class="count">(2)</span></span>
+              <span class="pill pill-yellow">Approved <span class="count">(0)</span></span>
+              <span class="pill pill-yellow">Approved Awaiting Creative <span class="count">(32)</span></span>
+              <span class="pill pill-teal">Scheduling Awaiting Creative <span class="count">(186)</span></span>
+              <span class="pill pill-planned">Scheduling <span class="count">(66)</span></span>
+              <span class="pill pill-planned">Scheduled <span class="count">(6)</span></span>
+              <span class="pill pill-green pill-active">Live <span class="count">(713)</span></span>
+              <span class="pill pill-draft">Pending Pause <span class="count">(2)</span></span>
+              <span class="pill pill-red">Pausing <span class="count">(0)</span></span>
+              <span class="pill pill-red">Paused <span class="count">(16)</span></span>
+              <span class="pill pill-draft">Pending Cancellation <span class="count">(3)</span></span>
+              <span class="pill pill-red">Cancelling <span class="count">(0)</span></span>
+              <span class="pill pill-red">Cancelled <span class="count">(1,555)</span></span>
+              <span class="pill pill-green">Completed <span class="count">(18,085)</span></span>
+              <span class="pill pill-planned">Archived <span class="count">(22,757)</span></span>
+              <span class="pill pill-planned">Lost <span class="count">(212)</span></span>
+            </div>
+
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="lx-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Order ID</th>
+                      <th>Instance</th>
+                      <th>Priority</th>
+                      <th>SLA Status</th>
+                      <th>SLA Due Date</th>
+                      <th>Type</th>
+                      <th>Open Requests</th>
+                      <th>Status</th>
+                      <th>Campaign Name</th>
+                      <th>Advertiser</th>
+                      <th>Agency</th>
+                      <th></th>
+                    </tr>
+                    <tr class="filter-row">
+                      <th><input placeholder="Filter" /></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><select><option>All</option></select></th>
+                      <th><select><option>All</option></select></th>
+                      <th><select><option>All</option></select></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><select><option>All</option></select></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><select><option>All</option></select></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><input placeholder="Filter" /></th>
+                      <th><button type="button" class="btn btn-ghost" style="padding:6px 8px">Reset</button></th>
+                    </tr>
+                  </thead>
+                  <tbody id="campaign-rows"></tbody>
+                </table>
+              </div>
+              <div class="table-foot">
+                <div>Showing 1 - 25 of 22,646 results · 1 of 906</div>
+                <div class="pager">
+                  <button type="button">&laquo;</button>
+                  <button type="button">&lsaquo;</button>
+                  <button type="button" class="active">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button">4</button>
+                  <button type="button">5</button>
+                  <button type="button">&rsaquo;</button>
+                  <button type="button">&raquo;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Omni Reports embed -->
+          <div id="view-dashboard" hidden>
+            <header class="page-header">
+              <div>
+                <h1 class="page-title" id="page-title">Reports</h1>
+                <p class="page-subtitle" id="page-subtitle">
+                  Live Omni dashboard embedded in LocalX. Signed with your instance access filter
+                  (<code>company_name</code> → <code>instance_name</code>).
+                </p>
+              </div>
+              <div class="page-actions">
+                <button type="button" class="btn btn-outline" id="btn-show-signing">How URL signing works</button>
+                <button type="button" class="btn btn-primary" id="btn-refresh-embed">Refresh signed URL</button>
+              </div>
+            </header>
+
+            <section class="chart-panel" aria-label="Embedded analytics">
+              <div class="chart-panel-head">
+                <h2 class="chart-panel-title" id="embed-panel-title">LocalX Instance Performance</h2>
+                <span class="pill pill-green" id="instance-pill">Omni embed</span>
+              </div>
+              <p class="chart-panel-note muted" id="embed-status-note">
+                Fetching signed embed URL from <code>/api/embed-url</code>…
+              </p>
+              <div class="signing-card" id="signing-card" hidden>
+                <h3>How we generate the embed URL</h3>
+                <p>
+                  Server-side Standard SSO via <code>@omni-co/embed</code> → <code>embedSsoDashboard()</code>.
+                  The embed secret never leaves the Vercel function.
+                </p>
+                <pre id="signing-detail">Loading…</pre>
+              </div>
+              <div class="embed-frame-wrap">
+                <iframe
+                  id="omni-embed"
+                  class="omni-embed"
+                  title="Embedded Omni dashboard"
+                  allow="clipboard-read; clipboard-write; fullscreen"
+                  hidden
+                ></iframe>
+                <div id="embed-empty" class="embed-empty" role="status">
+                  <p>
+                    <strong>No embed URL yet.</strong> Open <strong>Configuration</strong> to paste a signed
+                    Omni link, or deploy with <code>OMNI_EMBED_SECRET</code> so <code>/api/embed-url</code> can sign automatically.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div id="view-placeholder" class="placeholder-panel" hidden>
+            <h2 id="placeholder-title">Coming soon</h2>
+            <p id="placeholder-body">This LocalX module is chrome-only for the embed demo.</p>
+            <p style="margin-top:16px">
+              <button type="button" class="btn btn-primary" id="btn-placeholder-reports">Open Reports (Omni)</button>
+            </p>
+          </div>
+
+          <div id="view-settings" class="settings-panel" hidden>
+            <h2 class="settings-title">Embed configuration</h2>
+            <p class="settings-lead muted">
+              Paste a signed Omni embed URL for this demo portal, or rely on automatic signing via
+              <code>/api/embed-url</code> when <code>OMNI_EMBED_SECRET</code> is set on Vercel.
+              Stored for this browser tab only (<code>sessionStorage</code>).
+            </p>
+            <label class="settings-label" for="embed-url-input">Omni embed URL</label>
+            <input
+              id="embed-url-input"
+              type="url"
+              class="settings-input"
+              placeholder="https://locality.embed-omniapp.co/embed/login/…"
+              autocomplete="off"
+            />
+            <div class="settings-actions">
+              <button type="button" class="btn btn-primary" id="btn-apply-embed">Apply &amp; show dashboard</button>
+              <button type="button" class="btn btn-outline" id="btn-reload-embed">Reload frame</button>
+              <button type="button" class="btn btn-ghost" id="btn-clear-embed">Clear</button>
+            </div>
+
+            <div class="settings-block">
+              <h3>Automatic signing (Vercel)</h3>
+              <p>
+                The portal calls <code>/api/embed-url?view=reports</code> on each Reports load. Set
+                <code>OMNI_EMBED_SECRET</code> and <code>OMNI_HOST=locality.embed-omniapp.co</code> in Vercel env vars.
+              </p>
+            </div>
+
+            <div class="settings-block">
+              <h3>Dashboards on locality.omniapp.co</h3>
+              <ul>
+                <li>
+                  <strong>LocalX Instance Performance (Embed)</strong> · <code>9fff1a24</code> ·
+                  <a href="https://locality.omniapp.co/dashboards/9fff1a24" target="_blank" rel="noopener">open in Omni</a>
+                </li>
+                <li>
+                  <strong>Channel &amp; Platform Reporting</strong> · <code>a51aba2d</code> ·
+                  <a href="https://locality.omniapp.co/dashboards/a51aba2d" target="_blank" rel="noopener">open in Omni</a>
+                </li>
+              </ul>
+              <p class="muted" style="margin-top:10px">
+                Access filter on <code>line_item_report</code>:
+                <code>instance_name</code> ← user attribute <code>company_name</code>
+                (bypass value <code>all</code>).
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <button type="button" class="help-fab" aria-label="Help" title="Help">?</button>
+
+    <script src="./auth.js"></script>
+    <script>
+      (function () {
+        var session = lxReadSession()
+        if (!session) {
+          window.location.replace('./login.html')
+          return
+        }
+
+        var STORAGE = 'localityOmniEmbedUrl'
+        var MANUAL_OVERRIDE = 'localityManualEmbed'
+        var API_BASE =
+          typeof window.LX_EMBED_API !== 'undefined' && window.LX_EMBED_API
+            ? window.LX_EMBED_API
+            : '/api/embed-url'
+
+        var DEMO_ROWS = [
+          { id: '108842', order: '55291', instance: 'Locality', priority: 'Normal', sla: 'On Track', due: 'Jul 16, 2026 2:00 PM', type: 'Managed', open: 1, status: 'Forecasting', statusClass: 'pill-forecast', name: 'Q3 Auto Dealer Flight — Dallas', advertiser: 'Metro Motors', agency: 'Horizon Media' },
+          { id: '108841', order: '55288', instance: 'PULSE', priority: 'High', sla: 'Late', due: 'Jul 14, 2026 9:00 AM', type: 'Managed', open: 3, status: 'Planned', statusClass: 'pill-planned', name: 'Summer Retail Promo — Mid-Atlantic', advertiser: 'BrightHome Co', agency: 'Spark Collective' },
+          { id: '108840', order: '', instance: 'Entravision', priority: 'Normal', sla: 'On Track', due: 'Jul 18, 2026 5:00 PM', type: 'Managed', open: 0, status: 'Live', statusClass: 'pill-green', name: 'Hispanic Market Awareness — SoCal', advertiser: 'Salud Partners', agency: 'Direct' },
+          { id: '108839', order: '55270', instance: 'NexstarSports', priority: 'Normal', sla: 'On Track', due: 'Jul 20, 2026 11:00 AM', type: 'Managed', open: 2, status: 'Forecasting', statusClass: 'pill-forecast', name: 'Sports Sponsorship Bundle — Midwest', advertiser: 'FanZone Apparel', agency: 'MediaVault' },
+          { id: '108838', order: '55261', instance: 'Locality', priority: 'High', sla: 'On Track', due: 'Jul 15, 2026 4:30 PM', type: 'Managed', open: 1, status: 'Approved Awaiting Creative', statusClass: 'pill-yellow', name: 'Back-to-School CTV — National', advertiser: 'LearnFast', agency: 'Pixel &amp; Co' },
+          { id: '108837', order: '55244', instance: 'Locality', priority: 'Normal', sla: 'On Track', due: 'Jul 22, 2026 1:00 PM', type: 'Managed', open: 0, status: 'Live', statusClass: 'pill-green', name: 'Healthcare Brand Lift — Northeast', advertiser: 'CareFirst Group', agency: 'Northwind' },
+          { id: '108836', order: '', instance: 'PULSE', priority: 'Normal', sla: 'Late', due: 'Jul 13, 2026 3:00 PM', type: 'Managed', open: 4, status: 'Scheduling', statusClass: 'pill-teal', name: 'Political Issue Advocacy — Swing DMAs', advertiser: 'Civic Path', agency: 'Direct' },
+          { id: '108835', order: '55219', instance: 'Locality', priority: 'Normal', sla: 'On Track', due: 'Jul 25, 2026 10:00 AM', type: 'Managed', open: 0, status: 'Forecasted', statusClass: 'pill-purple', name: 'Q4 Streaming Launch — Top 20', advertiser: 'Streamline TV', agency: 'Horizon Media' },
+        ]
+
+        var VIEW_COPY = {
+          reports: {
+            title: 'Reports',
+            subtitle:
+              'Instance-scoped Omni report. Signed with company_name → instance_name access filter.',
+            panel: 'LocalX Instance Performance',
+          },
+          advertising: {
+            title: 'Reports',
+            subtitle: 'LocalX Instance Performance — Omni embed with RLS.',
+            panel: 'LocalX Instance Performance',
+          },
+          channel: {
+            title: 'Sales Hub',
+            subtitle: 'Channel & Platform Reporting powered by Omni.',
+            panel: 'Channel & Platform Reporting',
+          },
+          campaigns: {
+            title: 'Reports',
+            subtitle: 'Campaign analytics via Omni.',
+            panel: 'LocalX Instance Performance',
+          },
+        }
+
+        var PLACEHOLDER = {
+          home: { title: 'Home', body: 'LocalX home is chrome-only in this demo. Jump to Reports for the Omni embed.' },
+          'service-requests': { title: 'Service Requests', body: 'Service request workflow chrome — not wired in this embed demo.' },
+          accounts: { title: 'Accounts', body: 'Accounts module chrome — use Reports for Omni analytics.' },
+          training: { title: 'Training HQ', body: 'Training HQ chrome — use Reports for Omni analytics.' },
+          help: { title: 'Help & Support', body: 'Help center chrome — use Configuration for embed settings.' },
+          admin: { title: 'Admin Console', body: 'Admin console chrome — embed signing lives under Configuration.' },
+        }
+
+        function $(id) {
+          return document.getElementById(id)
+        }
+
+        function formatDate() {
+          try {
+            var d = new Date()
+            $('topbar-date').textContent = d.toLocaleDateString('en-US', {
+              weekday: 'long',
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+            })
+          } catch (e) {}
+        }
+
+        function renderCampaignRows() {
+          var tbody = $('campaign-rows')
+          if (!tbody) return
+          tbody.innerHTML = DEMO_ROWS.map(function (r) {
+            var slaClass = r.sla === 'Late' ? 'sla-late' : 'sla-ok'
+            return (
+              '<tr>' +
+              '<td>' + r.id + '</td>' +
+              '<td>' + (r.order || '') + '</td>' +
+              '<td>' + r.instance + '</td>' +
+              '<td>' + r.priority + '</td>' +
+              '<td class="' + slaClass + '">' + r.sla + '</td>' +
+              '<td>' + r.due + '</td>' +
+              '<td>' + r.type + '</td>' +
+              '<td><span class="open-req">' + r.open + '</span></td>' +
+              '<td><span class="status-chip ' + r.statusClass + '">' + r.status + '</span></td>' +
+              '<td>' + r.name + '</td>' +
+              '<td>' + r.advertiser + '</td>' +
+              '<td>' + r.agency + '</td>' +
+              '<td>⋮</td>' +
+              '</tr>'
+            )
+          }).join('')
+        }
+
+        function setActiveNav(mode, viewKey) {
+          document.querySelectorAll('.nav-item').forEach(function (n) {
+            var active = false
+            if (mode === 'settings') active = n.dataset.nav === 'settings'
+            else if (mode === 'campaigns') active = n.dataset.nav === 'campaigns'
+            else if (mode === 'placeholder') active = n.dataset.view === viewKey
+            else active = n.dataset.nav === 'analytics' && n.dataset.view === viewKey
+            n.classList.toggle('active', active)
+          })
+        }
+
+        function hideAllViews() {
+          ;['view-campaigns', 'view-dashboard', 'view-settings', 'view-placeholder'].forEach(function (id) {
+            if ($(id)) $(id).hidden = true
+          })
+        }
+
+        function showCampaigns() {
+          hideAllViews()
+          $('view-campaigns').hidden = false
+          setActiveNav('campaigns')
+          document.title = 'Campaigns | LocalX'
+        }
+
+        function showPlaceholder(viewKey) {
+          hideAllViews()
+          $('view-placeholder').hidden = false
+          var copy = PLACEHOLDER[viewKey] || { title: 'LocalX', body: 'Demo chrome.' }
+          $('placeholder-title').textContent = copy.title
+          $('placeholder-body').textContent = copy.body
+          setActiveNav('placeholder', viewKey)
+          document.title = copy.title + ' | LocalX'
+        }
+
+        function showSettings() {
+          hideAllViews()
+          $('view-settings').hidden = false
+          setActiveNav('settings')
+          document.title = 'Configuration | LocalX'
+        }
+
+        function applyViewCopy(viewKey) {
+          var copy = VIEW_COPY[viewKey] || VIEW_COPY.reports
+          if ($('page-title')) $('page-title').textContent = copy.title
+          if ($('page-subtitle')) $('page-subtitle').textContent = copy.subtitle
+          if ($('embed-panel-title')) $('embed-panel-title').textContent = copy.panel
+        }
+
+        function setEmbedNote(text, isError) {
+          var note = $('embed-status-note')
+          if (!note) return
+          note.textContent = text
+          note.style.color = isError ? '#c0392b' : ''
+        }
+
+        function showDashboard(viewKey) {
+          hideAllViews()
+          $('view-dashboard').hidden = false
+          applyViewCopy(viewKey || 'reports')
+          setActiveNav('analytics', viewKey || 'reports')
+          document.title = (VIEW_COPY[viewKey] || VIEW_COPY.reports).title + ' | LocalX'
+        }
+
+        function syncIframe(url) {
+          var frame = $('omni-embed')
+          var empty = $('embed-empty')
+          if (!frame || !empty) return
+          if (url) {
+            empty.hidden = true
+            frame.hidden = false
+            if (frame.src !== url) frame.src = url
+          } else {
+            frame.removeAttribute('src')
+            frame.hidden = true
+            empty.hidden = false
+          }
+        }
+
+        function persist(url) {
+          try {
+            if (url) sessionStorage.setItem(STORAGE, url)
+            else sessionStorage.removeItem(STORAGE)
+          } catch (e) {}
+          try {
+            var u = new URL(window.location.href)
+            if (url) u.searchParams.set('embed', url)
+            else u.searchParams.delete('embed')
+            history.replaceState({}, '', u)
+          } catch (e) {}
+        }
+
+        function updateSigningCard(data) {
+          var pre = $('signing-detail')
+          if (!pre || !data) return
+          var af = data.accessFilter || {}
+          var ua = data.userAttributes || {}
+          var lines = [
+            'method:       ' + ((data.signing && data.signing.method) || 'standard-sso'),
+            'sdk:          ' + ((data.signing && data.signing.sdk) || '@omni-co/embed'),
+            'host:         ' + (data.host || 'locality.embed-omniapp.co'),
+            'contentId:    ' + (data.contentId || ''),
+            'contentPath:  ' + ((data.signing && data.signing.contentPath) || ''),
+            'externalId:   ' + (data.externalId || ''),
+            'name:         ' + (data.name || ''),
+            'view:         ' + (data.view || ''),
+            '',
+            'Access filter (RLS):',
+            '  field:      ' + (af.field || 'instance_name'),
+            '  attribute:  ' + (af.userAttribute || 'company_name'),
+            '  value:      ' + (af.value || JSON.stringify(ua.company_name)),
+            '  bypass:     ' + ((af.valuesForUnfiltered || ['all']).join(', ')),
+            '',
+            'Signed URL (truncated):',
+            (data.url || '').slice(0, 120) + '…',
+          ]
+          pre.textContent = lines.join('\n')
+        }
+
+        function applySessionChrome() {
+          if ($('user-name')) $('user-name').textContent = session.name || 'User'
+          if ($('user-avatar')) $('user-avatar').textContent = lxInitials(session.name)
+          if ($('instance-pill')) {
+            $('instance-pill').textContent = session.unfiltered
+              ? 'All instances'
+              : session.instanceName || session.companyName || 'Instance'
+          }
+          var dateEl = $('topbar-date')
+          if (dateEl && session.instanceName) {
+            try {
+              var d = new Date()
+              dateEl.textContent =
+                d.toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                }) +
+                ' · ' +
+                (session.unfiltered ? 'Admin' : session.instanceName)
+            } catch (e) {}
+          }
+        }
+
+        function embedQueryFromSession() {
+          var parts = []
+          if (session.email) parts.push('externalId=' + encodeURIComponent(session.email))
+          if (session.name) parts.push('name=' + encodeURIComponent(session.name))
+          if (session.companyName) {
+            parts.push('companyName=' + encodeURIComponent(session.companyName))
+          }
+          return parts.length ? '&' + parts.join('&') : ''
+        }
+
+        function fetchEmbedFromApi(viewKey) {
+          var manual = false
+          try {
+            manual = sessionStorage.getItem(MANUAL_OVERRIDE) === '1'
+          } catch (e) {}
+          if (manual) return Promise.resolve(null)
+
+          var url =
+            API_BASE +
+            '?view=' +
+            encodeURIComponent(viewKey || 'reports') +
+            embedQueryFromSession()
+          setEmbedNote('Loading Omni dashboard — signing fresh URL with instance RLS…')
+          return fetch(url)
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error((data && (data.detail || data.error)) || res.statusText)
+                return data
+              })
+            })
+            .then(function (data) {
+              if (data && data.url) {
+                syncIframe(data.url)
+                updateSigningCard(data)
+                var afVal =
+                  (data.accessFilter && data.accessFilter.value) ||
+                  (data.userAttributes && data.userAttributes.company_name) ||
+                  ''
+                setEmbedNote(
+                  'Embedded via /api/embed-url · dashboard ' +
+                    (data.contentId || '') +
+                    ' · company_name=' +
+                    afVal +
+                    '.',
+                )
+                return data.url
+              }
+              throw new Error('No URL in API response')
+            })
+            .catch(function (err) {
+              setEmbedNote(
+                'Auto-embed unavailable (' +
+                  err.message +
+                  '). Paste a signed URL in Configuration or set OMNI_EMBED_SECRET on Vercel.',
+                true,
+              )
+              return null
+            })
+        }
+
+        function openAnalytics(viewKey) {
+          window.__lxView = viewKey || 'reports'
+          showDashboard(window.__lxView)
+          fetchEmbedFromApi(window.__lxView)
+        }
+
+        document.querySelectorAll('[data-nav="campaigns"]').forEach(function (btn) {
+          btn.addEventListener('click', showCampaigns)
+        })
+        document.querySelectorAll('[data-nav="analytics"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openAnalytics(btn.dataset.view || 'reports')
+          })
+        })
+        document.querySelectorAll('[data-nav="placeholder"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            showPlaceholder(btn.dataset.view)
+          })
+        })
+        document.querySelector('[data-nav="settings"]') &&
+          document.querySelector('[data-nav="settings"]').addEventListener('click', showSettings)
+
+        $('btn-goto-reports') &&
+          $('btn-goto-reports').addEventListener('click', function () {
+            openAnalytics('reports')
+          })
+        $('btn-placeholder-reports') &&
+          $('btn-placeholder-reports').addEventListener('click', function () {
+            openAnalytics('reports')
+          })
+        $('btn-refresh-embed') &&
+          $('btn-refresh-embed').addEventListener('click', function () {
+            try {
+              sessionStorage.removeItem(MANUAL_OVERRIDE)
+            } catch (e) {}
+            fetchEmbedFromApi(window.__lxView || 'reports')
+          })
+        $('btn-show-signing') &&
+          $('btn-show-signing').addEventListener('click', function () {
+            var card = $('signing-card')
+            if (card) card.hidden = !card.hidden
+          })
+
+        function applyFromInput() {
+          var raw = ($('embed-url-input') && $('embed-url-input').value.trim()) || ''
+          persist(raw)
+          try {
+            if (raw) sessionStorage.setItem(MANUAL_OVERRIDE, '1')
+            else sessionStorage.removeItem(MANUAL_OVERRIDE)
+          } catch (e) {}
+          syncIframe(raw)
+          showDashboard(window.__lxView || 'reports')
+        }
+
+        $('btn-apply-embed') && $('btn-apply-embed').addEventListener('click', applyFromInput)
+        $('btn-reload-embed') &&
+          $('btn-reload-embed').addEventListener('click', function () {
+            var raw = ''
+            try {
+              raw = sessionStorage.getItem(STORAGE) || ''
+            } catch (e) {}
+            if (!raw && $('embed-url-input')) raw = $('embed-url-input').value.trim()
+            if (!raw) return
+            var frame = $('omni-embed')
+            if (!frame) return
+            frame.src = 'about:blank'
+            setTimeout(function () {
+              frame.src = raw
+            }, 15)
+          })
+        $('btn-clear-embed') &&
+          $('btn-clear-embed').addEventListener('click', function () {
+            if ($('embed-url-input')) $('embed-url-input').value = ''
+            persist('')
+            try {
+              sessionStorage.removeItem(MANUAL_OVERRIDE)
+            } catch (e) {}
+            syncIframe('')
+            openAnalytics(window.__lxView || 'reports')
+          })
+
+        formatDate()
+        renderCampaignRows()
+        applySessionChrome()
+        $('user-chip') &&
+          $('user-chip').addEventListener('click', function () {
+            window.location.href = './login.html?switch=1'
+          })
+
+        var initial = new URLSearchParams(location.search).get('embed')
+        if (initial) initial = initial.trim()
+        if (!initial) {
+          try {
+            initial = sessionStorage.getItem(STORAGE) || ''
+          } catch (e) {
+            initial = ''
+          }
+        }
+        window.__lxView = 'reports'
+        if ($('embed-url-input') && initial) $('embed-url-input').value = initial
+
+        var startView = new URLSearchParams(location.search).get('view') || 'campaigns'
+        if (initial) {
+          try {
+            sessionStorage.setItem(MANUAL_OVERRIDE, '1')
+          } catch (e) {}
+          syncIframe(initial)
+          showDashboard('reports')
+        } else if (startView === 'reports' || startView === 'channel') {
+          openAnalytics(startView)
+        } else {
+          showCampaigns()
+        }
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "locality-embed-shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LocalX-themed Omni analytics portal with server-side embed URL signing.",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@omni-co/embed": "^0.20.0"
+  }
+}

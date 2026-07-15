@@ -266,13 +266,28 @@
           </div>
 
           <div id="view-settings" class="settings-panel" hidden>
-            <h2 class="settings-title">Embed configuration</h2>
+            <h2 class="settings-title">Embed &amp; SSO configuration</h2>
             <p class="settings-lead muted">
-              Paste a signed Omni embed URL for this demo portal, or rely on automatic signing via
-              <code>/api/embed-url</code> when <code>OMNI_EMBED_SECRET</code> is set on Vercel.
-              Stored for this browser tab only (<code>sessionStorage</code>).
+              Production LocalX uses corporate SSO — not this portal&rsquo;s password form.
+              Omni only ever receives a signed embed URL your backend builds after IdP claims are mapped.
             </p>
-            <label class="settings-label" for="embed-url-input">Omni embed URL</label>
+
+            <div class="settings-block">
+              <h3>Production SSO → Omni (where it happens in code)</h3>
+              <ol style="margin:8px 0 0;padding-left:18px;color:var(--lx-muted);font-size:13px;line-height:1.55">
+                <li><strong>IdP</strong> authenticates the user (Okta / Azure AD / Ping).</li>
+                <li><code>api/sso/callback.js</code> — ACS / OIDC callback validates the assertion (stubbed here).</li>
+                <li><code>lib/mapIdpClaims.js</code> — maps claims → <code>externalId</code>, <code>name</code>, <code>userAttributes.company_name</code>.</li>
+                <li><code>api/embed-url.js</code> — <code>embedSsoDashboard()</code> signs the Omni URL with those attributes.</li>
+                <li>Portal iframe loads the signed URL; Omni applies the <code>instance_name</code> access filter.</li>
+              </ol>
+              <p style="margin-top:12px">
+                <a class="btn btn-primary" href="./sso-idp.html" style="text-decoration:none">Walk simulated SSO handshake</a>
+              </p>
+              <pre id="sso-session-trace" class="muted" style="margin-top:12px;padding:10px;background:#f7f9fb;border:1px solid var(--lx-border);border-radius:8px;font-size:12px;white-space:pre-wrap;word-break:break-word"></pre>
+            </div>
+
+            <label class="settings-label" for="embed-url-input">Omni embed URL (manual override)</label>
             <input
               id="embed-url-input"
               type="url"
@@ -459,6 +474,25 @@
           $('view-settings').hidden = false
           setActiveNav('settings')
           document.title = 'Configuration | LocalX'
+          var trace = $('sso-session-trace')
+          if (trace) {
+            if (session.mappingTrace || session.authMode) {
+              trace.textContent = JSON.stringify(
+                {
+                  authMode: session.authMode || 'demo-shortcut',
+                  email: session.email,
+                  companyName: session.companyName,
+                  mappingTrace: session.mappingTrace || null,
+                  idpClaims: session.idpClaims || null,
+                },
+                null,
+                2,
+              )
+            } else {
+              trace.textContent =
+                'No SSO mapping trace in this session. Use “Continue with company SSO (simulated)” from login.'
+            }
+          }
         }
 
         function applyViewCopy(viewKey) {

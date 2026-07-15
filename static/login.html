@@ -12,135 +12,63 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <style>
-      .login-body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--lx-page);
-      }
-      .login-shell {
-        display: grid;
-        grid-template-columns: 1.05fr 1fr;
-        min-height: 100vh;
-      }
+      .login-body { margin: 0; min-height: 100vh; background: var(--lx-page); }
+      .login-shell { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; }
       .login-hero {
         background: linear-gradient(165deg, #0c2340 0%, #15325a 55%, #1e4578 100%);
-        color: #fff;
-        padding: 48px 56px;
-        display: flex;
-        align-items: center;
+        color: #fff; padding: 48px 56px; display: flex; align-items: center;
       }
-      .login-hero-inner {
-        max-width: 440px;
-      }
-      .login-hero .brand-mark {
-        font-size: 34px;
-        margin-bottom: 28px;
-      }
-      .login-hero-title {
-        margin: 0 0 12px;
-        font-size: 30px;
-        line-height: 1.2;
-        font-weight: 700;
-      }
-      .login-hero-lead {
-        margin: 0 0 24px;
-        color: rgba(255, 255, 255, 0.78);
-        font-size: 15px;
-        line-height: 1.55;
-      }
-      .login-hero-stats {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 10px;
-      }
+      .login-hero-inner { max-width: 440px; }
+      .login-hero .brand-mark { font-size: 34px; margin-bottom: 28px; }
+      .login-hero-title { margin: 0 0 12px; font-size: 30px; line-height: 1.2; font-weight: 700; }
+      .login-hero-lead { margin: 0 0 24px; color: rgba(255,255,255,0.78); font-size: 15px; line-height: 1.55; }
+      .login-hero-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
       .login-hero-stats li {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 8px;
-        padding: 12px 14px;
-        font-size: 13.5px;
+        background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 8px; padding: 12px 14px; font-size: 13.5px;
       }
-      .login-hero-stats strong {
-        display: block;
-        font-size: 16px;
-        margin-bottom: 2px;
-      }
-      .login-main {
-        display: grid;
-        place-items: center;
-        padding: 32px 24px;
-      }
+      .login-hero-stats strong { display: block; font-size: 16px; margin-bottom: 2px; }
+      .login-main { display: grid; place-items: center; padding: 32px 24px; }
       .login-card {
-        width: 100%;
-        max-width: 420px;
-        background: #fff;
-        border: 1px solid var(--lx-border);
-        border-radius: 12px;
-        padding: 28px 26px 24px;
-        box-shadow: 0 8px 28px rgba(12, 35, 64, 0.08);
+        width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--lx-border);
+        border-radius: 12px; padding: 28px 26px 24px; box-shadow: 0 8px 28px rgba(12,35,64,0.08);
       }
-      .login-card .brand-mark {
-        color: var(--lx-navy);
-        font-size: 26px;
-        margin-bottom: 14px;
-      }
-      .login-card-title {
-        margin: 0 0 6px;
-        font-size: 20px;
-        color: var(--lx-navy);
-      }
-      .login-card-lead {
-        margin: 0 0 18px;
-        font-size: 13.5px;
-      }
-      .login-form {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
+      .login-card .brand-mark { color: var(--lx-navy); font-size: 26px; margin-bottom: 14px; }
+      .login-card-title { margin: 0 0 6px; font-size: 20px; color: var(--lx-navy); }
+      .login-card-lead { margin: 0 0 18px; font-size: 13.5px; }
+      .login-form { display: flex; flex-direction: column; gap: 6px; }
       .login-label {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--lx-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-top: 8px;
+        font-size: 12px; font-weight: 700; color: var(--lx-muted);
+        text-transform: uppercase; letter-spacing: 0.04em; margin-top: 8px;
       }
       .login-input {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid var(--lx-border);
-        border-radius: 8px;
-        background: #fff;
-        color: var(--lx-ink);
+        width: 100%; padding: 10px 12px; border: 1px solid var(--lx-border);
+        border-radius: 8px; background: #fff; color: var(--lx-ink);
       }
-      .login-submit {
-        margin-top: 16px;
-        justify-content: center;
-        width: 100%;
-      }
-      .login-foot {
-        margin: 16px 0 0;
-        font-size: 12px;
-      }
+      .login-submit { margin-top: 16px; justify-content: center; width: 100%; }
+      .login-foot { margin: 16px 0 0; font-size: 12px; }
       .login-rls-note {
-        margin-top: 12px;
-        padding: 10px 12px;
-        background: var(--lx-blue-soft);
-        border-radius: 8px;
-        font-size: 12px;
-        color: var(--lx-navy-mid);
-        line-height: 1.45;
+        margin-top: 12px; padding: 10px 12px; background: var(--lx-blue-soft);
+        border-radius: 8px; font-size: 12px; color: var(--lx-navy-mid); line-height: 1.45;
       }
+      .sso-primary {
+        display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;
+        padding-bottom: 18px; border-bottom: 1px solid var(--lx-border);
+      }
+      .sso-primary .btn { justify-content: center; width: 100%; text-decoration: none; }
+      .sso-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+        text-transform: uppercase; color: #2a5f8a; background: #d9ebf8;
+        padding: 3px 8px; border-radius: 999px; margin-bottom: 8px;
+      }
+      .demo-toggle {
+        background: none; border: none; color: var(--lx-blue); font: inherit;
+        font-weight: 600; cursor: pointer; padding: 0; text-align: left;
+      }
+      .demo-panel[hidden] { display: none !important; }
       @media (max-width: 900px) {
-        .login-shell {
-          grid-template-columns: 1fr;
-        }
-        .login-hero {
-          padding: 32px 24px;
-        }
+        .login-shell { grid-template-columns: 1fr; }
+        .login-hero { padding: 32px 24px; }
       }
     </style>
   </head>
@@ -149,15 +77,15 @@
       <aside class="login-hero" aria-hidden="true">
         <div class="login-hero-inner">
           <div class="brand-mark">Local<span>x</span></div>
-          <h1 class="login-hero-title">Campaign analytics, scoped to your instance</h1>
+          <h1 class="login-hero-title">SSO in, Omni embed out</h1>
           <p class="login-hero-lead">
-            Sign in to the LocalX portal demo. Your instance is passed into Omni as a user attribute
-            so row-level access filters only show that instance&rsquo;s line items.
+            In production LocalX authenticates with the corporate IdP. Omni never sees passwords —
+            your backend maps IdP claims into a signed embed URL with row-level attributes.
           </p>
           <ul class="login-hero-stats">
-            <li><strong>Access filter</strong> instance_name ← company_name</li>
-            <li><strong>Report</strong> LocalX Instance Performance (Embed)</li>
-            <li><strong>Admin bypass</strong> company_name = all</li>
+            <li><strong>1. IdP</strong> Okta / Azure AD / Ping issues claims</li>
+            <li><strong>2. Callback</strong> <code style="opacity:.9">/api/sso/callback</code> + <code style="opacity:.9">mapIdpClaims()</code></li>
+            <li><strong>3. Embed</strong> <code style="opacity:.9">/api/embed-url</code> signs Omni SSO URL</li>
           </ul>
         </div>
       </aside>
@@ -165,35 +93,49 @@
       <main class="login-main">
         <div class="login-card">
           <div class="brand-mark">Local<span>x</span></div>
-          <h2 class="login-card-title">Sign in to your instance</h2>
+          <h2 class="login-card-title">Sign in</h2>
           <p class="login-card-lead muted">
-            Select a LocalX instance to open the embedded analytics workspace. Demo only — stored in
-            this browser tab.
+            Prefer the simulated SSO path — it mirrors production. The form below is only a demo shortcut.
           </p>
 
-          <form id="login-form" class="login-form">
-            <label class="login-label" for="instance-select">Instance</label>
-            <select id="instance-select" class="login-input" required>
-              <option value="" disabled selected>Select your LocalX instance</option>
-            </select>
+          <div class="sso-primary">
+            <span class="sso-badge">Recommended for prospects</span>
+            <a class="btn btn-primary" href="./sso-idp.html">Continue with company SSO (simulated)</a>
+            <p class="muted" style="margin:0;font-size:12.5px;line-height:1.45">
+              Opens a fake IdP that POSTs claims to <code>/api/sso/callback</code>, runs
+              <code>lib/mapIdpClaims.js</code>, then loads Reports with RLS applied.
+            </p>
+          </div>
 
-            <label class="login-label" for="role-select">Your team</label>
-            <select id="role-select" class="login-input" required></select>
+          <button type="button" class="demo-toggle" id="demo-toggle">Use demo shortcut instead ▾</button>
 
-            <label class="login-label" for="user-name">Your name</label>
-            <input id="user-name" class="login-input" type="text" placeholder="e.g. Holly Schomann" required />
+          <div id="demo-panel" class="demo-panel" hidden>
+            <form id="login-form" class="login-form">
+              <label class="login-label" for="instance-select">Instance</label>
+              <select id="instance-select" class="login-input" required>
+                <option value="" disabled selected>Select your LocalX instance</option>
+              </select>
 
-            <label class="login-label" for="user-email">Work email</label>
-            <input id="user-email" class="login-input" type="email" placeholder="you@locality.com" required />
+              <label class="login-label" for="role-select">Your team</label>
+              <select id="role-select" class="login-input" required></select>
 
-            <button type="submit" class="btn btn-primary login-submit">Open LocalX portal</button>
-          </form>
+              <label class="login-label" for="user-name">Your name</label>
+              <input id="user-name" class="login-input" type="text" placeholder="e.g. Holly Schomann" required />
+
+              <label class="login-label" for="user-email">Work email</label>
+              <input id="user-email" class="login-input" type="email" placeholder="you@locality.com" required />
+
+              <button type="submit" class="btn btn-outline login-submit">Open portal (bypass IdP)</button>
+            </form>
+          </div>
 
           <div class="login-rls-note">
-            Omni embed URLs are signed server-side with <code>userAttributes.company_name</code> set to
-            your instance (or <code>all</code> for admin). That powers the topic access filter.
+            Production files to show engineering:
+            <code>api/sso/callback.js</code>,
+            <code>lib/mapIdpClaims.js</code>,
+            <code>api/embed-url.js</code>.
           </div>
-          <p class="login-foot muted">Demo only — not connected to LocalX authentication.</p>
+          <p class="login-foot muted">Demo only — not wired to a real LocalX IdP.</p>
         </div>
       </main>
     </div>
@@ -202,13 +144,19 @@
     <script>
       ;(function () {
         var params = new URLSearchParams(location.search)
-        if (params.get('switch') === '1') {
-          lxClearSession()
-        }
+        if (params.get('switch') === '1') lxClearSession()
         if (lxReadSession() && params.get('switch') !== '1') {
           window.location.replace('./index.html')
           return
         }
+
+        var demoToggle = document.getElementById('demo-toggle')
+        var demoPanel = document.getElementById('demo-panel')
+        demoToggle.addEventListener('click', function () {
+          var open = demoPanel.hidden
+          demoPanel.hidden = !open
+          demoToggle.textContent = open ? 'Hide demo shortcut ▴' : 'Use demo shortcut instead ▾'
+        })
 
         var instanceSelect = document.getElementById('instance-select')
         var roleSelect = document.getElementById('role-select')
@@ -221,7 +169,6 @@
           opt.textContent = inst.name + (inst.region ? ' · ' + inst.region : '')
           instanceSelect.appendChild(opt)
         })
-
         LX_ROLES.forEach(function (role) {
           var opt = document.createElement('option')
           opt.value = role
@@ -246,6 +193,7 @@
           var inst = lxFindInstance(instanceSelect.value)
           if (!inst) return
           lxSaveSession({
+            authMode: 'demo-shortcut',
             instanceId: inst.id,
             instanceName: inst.name,
             companyName: inst.unfiltered ? 'all' : inst.name,

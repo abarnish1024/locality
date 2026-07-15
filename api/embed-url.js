@@ -4,6 +4,18 @@
  *
  * Locality instance: https://locality.omniapp.co
  * RLS: userAttributes.company_name → line_item_report.instance_name access filter
+ *
+ * ---------------------------------------------------------------------------
+ * PRODUCTION AUTH FLOW (SSO) — read this with api/sso/callback.js
+ * ---------------------------------------------------------------------------
+ *   1. User hits LocalX → redirect to corporate IdP (Okta / Azure AD / …)
+ *   2. IdP authenticates → SAML/OIDC callback to YOUR /api/sso/callback
+ *   3. YOUR backend validates the assertion, then mapIdpClaims(claims)
+ *      (see lib/mapIdpClaims.js) → { externalId, name, userAttributes }
+ *   4. Portal calls THIS endpoint with those values (from the app session)
+ *   5. We sign an Omni embed URL; Omni never talks to the IdP
+ *
+ * This function is step 4–5 only. It does not perform SSO.
  */
 const { embedSsoDashboard } = require('@omni-co/embed');
 

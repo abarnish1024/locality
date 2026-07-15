@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulated IdP · LocalX SSO demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .idp-body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0b1220;
+        color: #e8eef7;
+        font-family: 'DM Sans', system-ui, sans-serif;
+      }
+      .idp-wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 36px 20px 60px;
+      }
+      .idp-eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #7aa2d4;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .idp-title {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .idp-lead {
+        margin: 0 0 24px;
+        color: #9bb0c9;
+        max-width: 640px;
+        line-height: 1.5;
+      }
+      .idp-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 800px) {
+        .idp-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .idp-card {
+        background: #121a2b;
+        border: 1px solid #243249;
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .idp-card h2 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: #c5d4e8;
+      }
+      .idp-card label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #7aa2d4;
+        margin: 10px 0 6px;
+      }
+      .idp-card select,
+      .idp-card input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #314560;
+        background: #0b1220;
+        color: #e8eef7;
+        font: inherit;
+      }
+      .idp-pre {
+        margin: 0;
+        padding: 12px;
+        background: #0b1220;
+        border: 1px solid #314560;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 320px;
+        overflow: auto;
+        color: #d7e4f5;
+      }
+      .idp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .idp-note {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: rgba(122, 162, 212, 0.12);
+        border: 1px solid rgba(122, 162, 212, 0.28);
+        font-size: 13px;
+        color: #c5d4e8;
+        line-height: 1.45;
+      }
+      .idp-note code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .flow-steps {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 13px;
+        color: #9bb0c9;
+      }
+      .flow-steps li {
+        padding: 8px 10px;
+        border-left: 3px solid #3b82c4;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .flow-steps strong {
+        color: #e8eef7;
+      }
+    </style>
+  </head>
+  <body class="idp-body">
+    <div class="idp-wrap">
+      <div class="idp-eyebrow">Simulated identity provider · not a real IdP</div>
+      <h1 class="idp-title">Issue SSO claims as Okta / Azure AD would</h1>
+      <p class="idp-lead">
+        In production, LocalX never shows a password form owned by Omni. The corporate IdP
+        authenticates the user and sends claims to LocalX&rsquo;s callback. This page fakes that
+        IdP so you can see the exact claim → Omni mapping.
+      </p>
+
+      <div class="idp-grid">
+        <section class="idp-card">
+          <h2>1. Pick the user the IdP would assert</h2>
+          <label for="persona">Persona</label>
+          <select id="persona"></select>
+          <label for="email">email</label>
+          <input id="email" type="email" />
+          <label for="name">name</label>
+          <input id="name" type="text" />
+          <label for="instance">instance (custom claim)</label>
+          <input id="instance" type="text" />
+          <label><input id="is-admin" type="checkbox" /> is_admin (bypass RLS → company_name=all)</label>
+
+          <div class="idp-actions">
+            <button type="button" class="btn btn-primary" id="btn-issue">
+              Issue claims → LocalX /api/sso/callback
+            </button>
+            <a class="btn btn-outline" href="./login.html" style="text-decoration: none">Back</a>
+          </div>
+        </section>
+
+        <section class="idp-card">
+          <h2>2. Claims payload (what the IdP sends)</h2>
+          <pre class="idp-pre" id="claims-preview">{}</pre>
+          <h2 style="margin-top: 14px">3. Mapped Omni identity (callback response)</h2>
+          <pre class="idp-pre" id="mapped-preview">Waiting for callback…</pre>
+        </section>
+      </div>
+
+      <div class="idp-note">
+        Production path:
+        <code>IdP → POST /api/sso/callback</code> (validate) →
+        <code>lib/mapIdpClaims.js</code> → app session →
+        <code>GET /api/embed-url</code> → Omni iframe.
+        Omni never receives the IdP password or raw SAML — only the signed embed URL your
+        backend builds from mapped claims.
+      </div>
+
+      <section class="idp-card" style="margin-top: 16px">
+        <h2>Where to look in the repo</h2>
+        <ol class="flow-steps">
+          <li><strong>api/sso/callback.js</strong> — ACS / OIDC callback stub (validate + map)</li>
+          <li><strong>lib/mapIdpClaims.js</strong> — claim → <code>externalId</code> / <code>userAttributes.company_name</code></li>
+          <li><strong>api/embed-url.js</strong> — signs Omni SSO embed URL with those attributes</li>
+        </ol>
+      </section>
+    </div>
+
+    <script src="./auth.js"></script>
+    <script>
+      ;(function () {
+        var personas = LX_INSTANCES.map(function (inst) {
+          return {
+            id: inst.id,
+            label: inst.name + (inst.unfiltered ? ' (Admin)' : ''),
+            email: (inst.defaultUser.name || 'user')
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '.')
+              .replace(/^\.|\.$/g, '') +
+              (inst.unfiltered ? '@omni.co' : '@locality.com'),
+            name: inst.defaultUser.name,
+            instance: inst.unfiltered ? '' : inst.name,
+            isAdmin: !!inst.unfiltered,
+          }
+        })
+
+        var personaEl = document.getElementById('persona')
+        personas.forEach(function (p) {
+          var opt = document.createElement('option')
+          opt.value = p.id
+          opt.textContent = p.label
+          personaEl.appendChild(opt)
+        })
+
+        function currentClaims() {
+          return {
+            sub: 'idp|' + personaEl.value,
+            email: document.getElementById('email').value.trim(),
+            name: document.getElementById('name').value.trim(),
+            instance: document.getElementById('instance').value.trim() || undefined,
+            groups: document.getElementById('is-admin').checked ? ['localx-admin'] : ['campaign-users'],
+            is_admin: document.getElementById('is-admin').checked,
+            iss: 'https://idp.example.localx/simulated',
+            aud: 'localx-portal',
+          }
+        }
+
+        function applyPersona() {
+          var p = personas.find(function (x) {
+            return x.id === personaEl.value
+          })
+          if (!p) return
+          document.getElementById('email').value = p.email
+          document.getElementById('name').value = p.name
+          document.getElementById('instance').value = p.instance
+          document.getElementById('is-admin').checked = p.isAdmin
+          document.getElementById('claims-preview').textContent = JSON.stringify(currentClaims(), null, 2)
+        }
+
+        personaEl.addEventListener('change', applyPersona)
+        ;['email', 'name', 'instance', 'is-admin'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', function () {
+            document.getElementById('claims-preview').textContent = JSON.stringify(currentClaims(), null, 2)
+          })
+          document.getElementById(id).addEventListener('change', function () {
+            document.getElementById('claims-preview').textContent = JSON.stringify(currentClaims(), null, 2)
+          })
+        })
+        applyPersona()
+
+        document.getElementById('btn-issue').addEventListener('click', function () {
+          var claims = currentClaims()
+          document.getElementById('claims-preview').textContent = JSON.stringify(claims, null, 2)
+          document.getElementById('mapped-preview').textContent = 'POSTing to /api/sso/callback…'
+
+          fetch('/api/sso/callback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ claims: claims }),
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error((data && (data.detail || data.error)) || res.statusText)
+                return data
+              })
+            })
+            .then(function (data) {
+              document.getElementById('mapped-preview').textContent = JSON.stringify(data, null, 2)
+              var identity = data.identity
+              lxSaveSession({
+                authMode: 'simulated-sso',
+                instanceId: personaEl.value,
+                instanceName:
+                  identity.userAttributes.company_name === 'all'
+                    ? 'All Instances (Admin)'
+                    : identity.userAttributes.company_name,
+                companyName: identity.userAttributes.company_name,
+                unfiltered: identity.userAttributes.company_name === 'all',
+                role: 'SSO user',
+                name: identity.name,
+                email: identity.externalId,
+                mappingTrace: identity.mappingTrace,
+                idpClaims: claims,
+              })
+              setTimeout(function () {
+                window.location.href = './index.html?view=reports'
+              }, 600)
+            })
+            .catch(function (err) {
+              document.getElementById('mapped-preview').textContent = 'Error: ' + err.message
+            })
+        })
+      })()
+    </script>
+  </body>
+</html>

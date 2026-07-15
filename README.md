@@ -59,14 +59,36 @@ Set env vars in Vercel (see `.env.example`). `OMNI_EMBED_SECRET` is required (Om
 | **Configuration** | Paste a manual signed URL / inspect setup |
 | Other items | Placeholder chrome |
 
-## How URL signing works
+## Production SSO (what prospects should see)
 
-1. Browser calls `GET /api/embed-url?view=reports`
-2. Vercel function uses `@omni-co/embed` → `embedSsoDashboard()` with `OMNI_EMBED_SECRET`
-3. Returns a short-lived signed `https://locality.embed-omniapp.co/embed/login?…` URL
-4. Portal sets that URL as the iframe `src`
+In the real LocalX app there is **no Omni login page**. Flow:
 
-Click **How URL signing works** on the Reports page to inspect the last response metadata.
+```text
+User → LocalX → Corporate IdP (Okta/Azure AD/…)
+                 │
+                 ▼
+         /api/sso/callback   ← validate SAML/OIDC (your code)
+                 │
+                 ▼
+         lib/mapIdpClaims.js ← email→externalId, instance→company_name
+                 │
+                 ▼
+         /api/embed-url      ← embedSsoDashboard() with userAttributes
+                 │
+                 ▼
+         iframe → locality.embed-omniapp.co (Omni never talks to the IdP)
+```
+
+**Demo path:** Login → **Continue with company SSO (simulated)** → `static/sso-idp.html` posts fake claims to `/api/sso/callback`.
+
+| File | Role |
+|------|------|
+| `api/sso/callback.js` | ACS / OIDC callback stub |
+| `lib/mapIdpClaims.js` | Claim → Omni identity mapping |
+| `api/embed-url.js` | Signed Omni embed URL |
+| `static/sso-idp.html` | Fake IdP for the walkthrough |
+
+
 
 ## Omni instance
 
